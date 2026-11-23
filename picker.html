@@ -72,30 +72,22 @@
 </head>
 <body>
   <main class="card">
-    <h1>Connect Shared KuttyBaby File</h1>
+    <h1 id="titleEl">Connect Shared KuttyBaby File</h1>
     <p>
-      Sign in with your invited Gmail account and select
-      <strong>kuttybaby-family.json</strong> under <em>Shared with me</em>.
-      This grants KuttyBaby one-time permission to sync only that file.
+      Tap the button below and select <strong>kuttybaby-family.json</strong> once.
+      Google Drive requires this one-time selection so KuttyBaby can securely sync only your family's file.
     </p>
 
     <div id="inviteMeta" class="meta hidden"></div>
 
     <button id="pickBtn" class="btn" disabled>Loading Google Picker…</button>
-    <a id="returnLink" class="btn hidden" style="margin-top: 12px;" href="#">Open in KuttyBaby</a>
+    <a id="returnLink" class="btn hidden" style="margin-top: 12px;" href="#">Return to KuttyBaby</a>
     <div id="status" class="status"></div>
   </main>
 
   <script src="https://apis.google.com/js/api.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
-    /**
-     * One-time configuration from the SAME Google Cloud project as the Android app:
-     * 1. WEB_CLIENT_ID: OAuth 2.0 Client ID (type: Web application),
-     *    Authorized JavaScript origin: https://kumareloaded.github.io
-     * 2. API_KEY: Browser API Key restricted to Google Picker API + https://kumareloaded.github.io/*
-     * 3. APP_ID: Google Cloud Project NUMBER (digits only — links Picker grant to your Android app!)
-     */
     const CONFIG = {
       WEB_CLIENT_ID: "804843237025-r8grjgk1qummmmlsn59rfsu5i97uqskb.apps.googleusercontent.com",
       API_KEY: "AIzaSyAJWefBbxkp4VOUGtxZ7AP_aj_06SMgqc0",
@@ -106,15 +98,30 @@
     const params = new URLSearchParams(window.location.search);
     const inviteFamilyId = params.get("familyId") || "";
     const inviteOwner = params.get("owner") || "";
+    const inviteOwnerName = params.get("ownerName") || "";
+    const inviteeName = params.get("inviteeName") || "";
+    const inviteRole = params.get("role") || "";
+    const loginHint = params.get("loginHint") || "";
     const returnScheme = params.get("returnScheme") || "kuttylog";
 
+    const titleEl = document.getElementById("titleEl");
     const pickBtn = document.getElementById("pickBtn");
     const returnLink = document.getElementById("returnLink");
     const statusEl = document.getElementById("status");
     const inviteMetaEl = document.getElementById("inviteMeta");
 
-    if (inviteOwner) {
-      inviteMetaEl.textContent = "Invited by: " + inviteOwner;
+    if (inviteeName) {
+      titleEl.textContent = "Hi " + inviteeName + " — Connect Family File";
+    }
+    const metaParts = [];
+    if (inviteOwnerName || inviteOwner) {
+      metaParts.push("Invited by: " + (inviteOwnerName ? (inviteOwnerName + (inviteOwner ? " (" + inviteOwner + ")" : "")) : inviteOwner));
+    }
+    if (loginHint) {
+      metaParts.push("Signing in as: " + loginHint);
+    }
+    if (metaParts.length > 0) {
+      inviteMetaEl.innerHTML = metaParts.join("<br/>");
       inviteMetaEl.classList.remove("hidden");
     }
 
@@ -154,6 +161,7 @@
           tokenClient = google.accounts.oauth2.initTokenClient({
             client_id: CONFIG.WEB_CLIENT_ID,
             scope: CONFIG.SCOPE,
+            hint: loginHint || undefined,
             callback: (resp) => {
               if (resp.error) {
                 setStatus("Sign-in failed: " + resp.error, true);
@@ -171,16 +179,17 @@
     function maybeEnableButton() {
       if (pickerApiLoaded && tokenClient) {
         pickBtn.disabled = false;
-        pickBtn.textContent = "Select Shared Family File";
+        pickBtn.textContent = "Select kuttybaby-family.json";
       }
     }
 
     pickBtn.addEventListener("click", () => {
-      setStatus("Authorizing with Google…");
+      setStatus("Opening Google Drive Picker…");
       if (accessToken) {
         openPicker();
       } else {
-        tokenClient.requestAccessToken({ prompt: "select_account" });
+        const tokenReq = loginHint ? { hint: loginHint, prompt: "" } : { prompt: "select_account" };
+        tokenClient.requestAccessToken(tokenReq);
       }
     });
 
@@ -194,7 +203,7 @@
         .setMimeTypes("application/json");
 
       const picker = new google.picker.PickerBuilder()
-        .setTitle("Select kuttybaby-family.json")
+        .setTitle("Tap kuttybaby-family.json to connect")
         .addView(sharedView)
         .addView(allJsonView)
         .setOAuthToken(accessToken)
@@ -216,11 +225,14 @@
         q.set("fileId", doc.id);
         if (inviteFamilyId) q.set("familyId", inviteFamilyId);
         if (inviteOwner) q.set("owner", inviteOwner);
+        if (inviteOwnerName) q.set("ownerName", inviteOwnerName);
+        if (inviteeName) q.set("inviteeName", inviteeName);
+        if (inviteRole) q.set("role", inviteRole);
 
         const deepLink = returnScheme + "://picker?" + q.toString();
         returnLink.href = deepLink;
         returnLink.classList.remove("hidden");
-        setStatus("Authorized '" + (doc.name || "kuttybaby-family.json") + "'. Returning to KuttyBaby…");
+        setStatus("Connected '" + (doc.name || "kuttybaby-family.json") + "'. Returning to KuttyBaby…");
         window.location.href = deepLink;
       } else if (data.action === google.picker.Action.CANCEL) {
         setStatus("Selection cancelled. Tap the button above to try again.");

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KuttyBaby — Family Invite</title>
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --surface: #ffffff;
+      --text: #222222;
+      --dim: #666666;
+      --accent: #d86c5c;
+      --accent-tint: #fdece9;
+      --border: #ebe3dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+    }
+    .emoji { font-size: 46px; margin-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.3; }
+    p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--dim); }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="emoji">👶✨</div>
+    <h1 id="headline">You're invited to KuttyBaby!</h1>
+    <p id="subline">Opening the KuttyBaby app so you can join your family…</p>
+    <div id="rolePill" class="pill">Editor · Can view &amp; log</div>
+
+    <a id="openAppBtn" class="btn" href="#">Open KuttyBaby App</a>
+    <a id="playStoreBtn" class="btn btn-outline" href="#">Get KuttyBaby on Google Play</a>
+
+    <div id="status" class="note">
+      If KuttyBaby is installed on your Android phone, it will open automatically.
+      Otherwise, install it from Google Play and your invite will load automatically on first open.
+    </div>
+  </main>
+
+  <script>
+    const PACKAGE_NAME = "com.kuttylog.app";
+    const rawSearch = window.location.search.startsWith("?")
+      ? window.location.search.substring(1)
+      : window.location.search;
+    const params = new URLSearchParams(rawSearch);
+
+    const inviteeName = (params.get("inviteeName") || "").trim();
+    const ownerName = (params.get("ownerName") || params.get("owner") || "Your family").trim();
+    const babyNames = (params.get("baby") || "").trim();
+    const role = (params.get("role") || "EDITOR").toUpperCase();
+
+    const headlineEl = document.getElementById("headline");
+    const sublineEl = document.getElementById("subline");
+    const rolePillEl = document.getElementById("rolePill");
+    const openAppBtn = document.getElementById("openAppBtn");
+    const playStoreBtn = document.getElementById("playStoreBtn");
+
+    headlineEl.textContent = inviteeName
+      ? ("Hi " + inviteeName + "!")
+      : "You're invited to KuttyBaby!";
+
+    const familyTarget = babyNames
+      ? (babyNames + "'s KuttyBaby family")
+      : "the KuttyBaby family";
+    sublineEl.textContent = ownerName + " has invited you to be a part of " + familyTarget + ".";
+    rolePillEl.textContent = role === "VIEWER"
+      ? "Viewer · Read-only access"
+      : "Editor · Can view & log";
+
+    const playStoreUrl = "https://play.google.com/store/apps/details?id=" + PACKAGE_NAME +
+      (rawSearch ? ("&referrer=" + encodeURIComponent(rawSearch)) : "");
+
+    const customSchemeUrl = "kuttylog://join" + (rawSearch ? ("?" + rawSearch) : "");
+    const androidIntentUrl = "intent://join" + (rawSearch ? ("?" + rawSearch) : "") +
+      "#Intent;scheme=kuttylog;package=" + PACKAGE_NAME +
+      ";S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";end";
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    openAppBtn.href = isAndroid ? androidIntentUrl : customSchemeUrl;
+    playStoreBtn.href = playStoreUrl;
+
+    // On Android, automatically attempt to launch KuttyBaby (falls back to Play Store if not installed).
+    if (isAndroid && rawSearch) {
+      setTimeout(() => {
+        window.location.href = androidIntentUrl;
+      }, 250);
+    }
+  </script>
+</body>
+</html>

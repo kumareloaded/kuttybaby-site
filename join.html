@@ -85,11 +85,11 @@
     <div id="rolePill" class="pill">Editor · Can view &amp; log</div>
 
     <a id="openAppBtn" class="btn" href="#">Open KuttyBaby App</a>
+    <a id="webAppBtn" class="btn btn-outline" href="#">Open KuttyBaby Web App (iPhone / Web)</a>
     <a id="playStoreBtn" class="btn btn-outline" href="#">Get KuttyBaby on Google Play</a>
 
     <div id="status" class="note">
-      If KuttyBaby is installed on your Android phone, it will open automatically.
-      Otherwise, install it from Google Play and your invite will load automatically on first open.
+      Android users open the KuttyBaby app directly; iPhone &amp; desktop caregivers can join immediately via the KuttyBaby Web App (synced through the exact same Google Drive file).
     </div>
   </main>
 
@@ -109,6 +109,7 @@
     const sublineEl = document.getElementById("subline");
     const rolePillEl = document.getElementById("rolePill");
     const openAppBtn = document.getElementById("openAppBtn");
+    const webAppBtn = document.getElementById("webAppBtn");
     const playStoreBtn = document.getElementById("playStoreBtn");
 
     headlineEl.textContent = inviteeName
@@ -132,8 +133,18 @@
       ";S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";end";
 
     const isAndroid = /Android/i.test(navigator.userAgent);
+    const webAppUrl = "./app/" + (rawSearch ? ("?" + rawSearch) : "");
+    webAppBtn.href = webAppUrl;
     openAppBtn.href = isAndroid ? androidIntentUrl : customSchemeUrl;
     playStoreBtn.href = playStoreUrl;
+
+    if (!isAndroid) {
+      // On iPhone / iPad / Desktop, promote the Drive-synced Web App as the primary button
+      openAppBtn.style.display = "none";
+      playStoreBtn.style.display = "none";
+      webAppBtn.className = "btn";
+      sublineEl.textContent = ownerName + " has invited you to be a part of " + familyTarget + ". Tap below to open KuttyBaby right in Safari/browser and sync via Google Drive.";
+    }
 
     // On Android, automatically attempt to launch KuttyBaby (falls back to Play Store if not installed).
     if (isAndroid && rawSearch) {

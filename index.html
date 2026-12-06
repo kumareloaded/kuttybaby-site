@@ -3,33 +3,606 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KuttyBaby — Private Baby Tracker</title>
+  <title>KuttyBaby Tracker — Free, Private Baby Tracker Synced in Your Own Google Drive</title>
+  <meta name="description" content="100% free, zero-backend baby tracker for feeds, sleep, diapers, WHO growth charts, milestones, and real-time family sharing — stored strictly in your own Google Drive across Android, iPhone, and Desktop." />
+  <meta name="theme-color" content="#B83C22" />
+  <meta property="og:title" content="KuttyBaby Tracker — Free, Private Baby Tracker" />
+  <meta property="og:description" content="Track feeds, sleep, diapers, growth & milestones together with Mom, Dad, and caregivers. Zero servers, zero ads, 100% free — lives strictly in your own Google Drive." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <style>
-    body {
-      margin: 0;
-      padding: 40px 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #fdfaf7;
-      color: #222;
-      max-width: 680px;
-      margin-inline: auto;
-      line-height: 1.6;
-    }
-    a { color: #d86c5c; font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
-  <h1>KuttyBaby</h1>
-  <p>Free, private, offline-first baby tracker. No ads, no subscriptions, and no developer servers — all synced family logs live strictly in your own Google Drive.</p>
-  <p><a href="./app/" style="display:inline-block;padding:12px 18px;border-radius:12px;background:#d86c5c;color:#fff;text-decoration:none;">📱 Open KuttyBaby Web App (iPhone / Web)</a></p>
-  <ul>
-    <li><a href="./app/">KuttyBaby Web / iOS PWA (Google Drive Sync)</a></li>
-    <li><a href="./privacy.html">Privacy Policy</a></li>
-    <li><a href="./data-deletion.html">Data Deletion</a></li>
-    <li><a href="./picker.html">Join Shared Family (Google Drive Picker)</a></li>
-  </ul>
+  <!-- Reusable Portable KuttyBaby Brand Mark Symbol (currentColor evenodd vector) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="kb-mark" viewBox="0 0 1024 1024">
+        <path fill="currentColor" fill-rule="evenodd" d="M512,148 C696,148 825,274 825,446 C825,474 822,496 816,516 C858,486 900,508 900,564 C900,622 858,666 808,676 L808,594 C808,570 818,552 836,550 C854,548 868,558 872,574 C878,562 876,544 864,532 C846,516 816,520 798,544 C790,556 785,574 785,598 L785,654 C785,734 742,796 668,836 C618,862 566,875 512,875 C458,875 406,862 356,836 C282,796 238,734 238,654 L238,598 C238,574 234,556 226,544 C208,520 178,516 160,532 C148,544 146,562 152,574 C156,558 170,548 188,550 C206,552 216,570 216,594 L216,676 C166,666 124,622 124,564 C124,508 166,486 208,516 C202,496 198,474 198,446 C198,274 328,148 512,148 Z M512,178 C352,178 226,290 226,446 C226,474 230,500 238,524 C246,468 258,412 294,354 C272,402 270,448 286,484 C312,396 386,330 526,296 C498,358 444,400 368,416 C484,426 586,382 646,286 C738,330 788,402 792,472 C793,490 790,508 784,526 C794,502 798,476 798,446 C798,290 672,178 512,178 Z M336,564 C336,506 420,506 420,564 C420,578 413,586 405,583 C388,576 368,576 351,583 C343,586 336,578 336,564 Z M394,527 A13,13 0 1,0 394,553 A13,13 0 1,0 394,527 Z M604,564 C604,506 688,506 688,564 C688,578 681,586 673,583 C656,576 636,576 619,583 C611,586 604,578 604,564 Z M662,527 A13,13 0 1,0 662,553 A13,13 0 1,0 662,527 Z M477,636 C486,608 538,608 547,636 C549,643 542,648 536,645 C526,631 498,631 488,645 C482,648 475,643 477,636 Z M404,691 C454,704 570,704 620,691 C610,756 566,788 512,788 C458,788 414,756 404,691 Z M448,765 C468,740 556,740 576,765 C556,780 534,788 512,788 C490,788 468,780 448,765 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="KuttyBaby Tracker Home">
+        <span class="brand-badge">
+          <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#kb-mark"/></svg>
+        </span>
+        <span>KuttyBaby Tracker</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#platforms">Android &amp; iPhone</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="mode-toggle" class="mode-btn" type="button" title="Toggle Light / Dark mode" aria-label="Toggle Light or Dark mode">🌙</button>
+        <a href="./app/" class="btn btn-primary btn-sm">Open <span class="hide-sm">Web / iPhone </span>App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✨ 100% Free Forever · Zero Servers · Zero Ads</div>
+          <h1>The private baby tracker that lives in <span>your own Google Drive</span>.</h1>
+          <p class="hero-sub">
+            Log feeds, sleep, diapers, WHO growth charts, milestones, and care notes together with Mom, Dad, and caregivers — in real time across Android, iPhone, and Desktop. Everything paid trackers lock behind $10/month paywalls, free forever.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#platforms" class="btn btn-primary btn-lg">📱 Get on Android (Google Play)</a>
+            <a href="./app/" class="btn btn-secondary btn-lg">🌐 Launch Web / iPhone App →</a>
+          </div>
+
+          <div class="trust-row">
+            <span>🔒 Zero developer servers</span>
+            <span>☁️ Narrow drive.file scope</span>
+            <span>🌍 50 offline languages</span>
+            <span>📤 Full CSV &amp; JSON export</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive Phone Preview -->
+        <div class="hero-visual">
+          <div class="phone-frame" aria-label="Interactive KuttyBaby Tracker Home Screen Preview">
+            <div class="phone-notch"></div>
+            <div class="mock-topbar">
+              <div class="mock-baby">
+                <div class="mock-avatar">
+                  <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#kb-mark"/></svg>
+                </div>
+                <div>
+                  <div class="mock-baby-name">Good morning, Viyan</div>
+                  <div class="mock-baby-age">5 mo 12 days · Metric</div>
+                </div>
+              </div>
+              <div class="mock-sync-pill">☁️ Synced</div>
+            </div>
+
+            <div class="mock-sleep-card">
+              <div>
+                <div class="mock-sleep-lbl">☀️ Morning Nap · by Mom</div>
+                <div class="mock-sleep-timer">00:42:18</div>
+                <div class="mock-sleep-meta">Started 9:15 AM</div>
+              </div>
+              <div class="mock-wake-pill">☀️ Wake up</div>
+            </div>
+
+            <div class="mock-insight">
+              <span>💤</span>
+              <div><strong>Next Nap Window:</strong> ~1:10 – 1:40 PM based on 7-day rhythm</div>
+            </div>
+
+            <div class="mock-tiles">
+              <div class="mock-tile">
+                <div class="mock-tile-em">🤱</div>
+                <div class="mock-tile-tx">Breast</div>
+                <div class="mock-tile-sub">2h ago · L</div>
+              </div>
+              <div class="mock-tile">
+                <div class="mock-tile-em">🍼</div>
+                <div class="mock-tile-tx">Bottle</div>
+                <div class="mock-tile-sub">120 ml</div>
+              </div>
+              <div class="mock-tile">
+                <div class="mock-tile-em">🧷</div>
+                <div class="mock-tile-tx">Diaper</div>
+                <div class="mock-tile-sub">1h ago · Wet</div>
+              </div>
+              <div class="mock-tile">
+                <div class="mock-tile-em">🥣</div>
+                <div class="mock-tile-tx">Solids</div>
+                <div class="mock-tile-sub">100 Foods</div>
+              </div>
+              <div class="mock-tile">
+                <div class="mock-tile-em">📏</div>
+                <div class="mock-tile-tx">Growth</div>
+                <div class="mock-tile-sub">7.4 kg · WHO</div>
+              </div>
+              <div class="mock-tile">
+                <div class="mock-tile-em">🦷</div>
+                <div class="mock-tile-tx">Care Hub</div>
+                <div class="mock-tile-sub">Teeth · Visits</div>
+              </div>
+            </div>
+
+            <div class="mock-toast">
+              <span>✨ Dad logged Diaper (Wet)</span>
+              <span style="opacity:0.75">just now</span>
+            </div>
+
+            <div class="mock-nav">
+              <div class="active">🏠<br/>Home</div>
+              <div>📜<br/>History</div>
+              <div>📈<br/>Journey</div>
+              <div>💛<br/>Care</div>
+              <div>👤<br/>Profile</div>
+            </div>
+          </div>
+
+          <div class="theme-switcher" role="group" aria-label="Preview adaptive baby themes">
+            <span>Try theme:</span>
+            <button type="button" class="swatch swatch-terra active" data-set-palette="default" title="Warm Terracotta (Neutral)" aria-label="Terracotta theme"></button>
+            <button type="button" class="swatch swatch-boy" data-set-palette="boy" title="Boy Baby Blue" aria-label="Boy Blue theme"></button>
+            <button type="button" class="swatch swatch-girl" data-set-palette="girl" title="Girl Baby Pink" aria-label="Girl Pink theme"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Pillar Trust Strip -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Why Parents Switch</div>
+          <h2>Built for 3 AM feeds — without selling your baby's data</h2>
+          <p>Most baby apps charge $60–$120/year or lock your family's timeline inside a company cloud. KuttyBaby Tracker flips the model completely.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🔒</div>
+            <h3>100% Private by Architecture</h3>
+            <p>Zero developer servers, zero Firebase, zero analytics SDKs. Your baby's logs live strictly on your device and in your own Google Drive.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">👨‍👩‍👧</div>
+            <h3>Live Family Sync</h3>
+            <p>Invite Mom, Dad, or Grandparents via link or QR code with explicit Owner Approval and Editor or View-Only permissions.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">✈️</div>
+            <h3>Offline-First &amp; Instant</h3>
+            <p>Log one-handed with zero loading spinners — even in airplane mode or a hospital basement. Edits merge conflict-free when back online.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🎁</div>
+            <h3>Free Forever. Zero Catch.</h3>
+            <p>Every chart, sleep prediction, milestone tracker, and family invite is unlocked from day one. No trials, no paywalls, no ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Tab Feature Tour -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Everything In One Calm App</div>
+          <h2>Explore all 5 tabs of KuttyBaby Tracker</h2>
+          <p>Simple enough for sleep-deprived midnight logging, deep enough to replace five separate parenting apps.</p>
+        </div>
+
+        <div class="feature-tabs" role="tablist" aria-label="App Tabs">
+          <button class="ftab-btn active" role="tab" aria-selected="true" data-ftab="home">🏠 Home &amp; Logging</button>
+          <button class="ftab-btn" role="tab" aria-selected="false" data-ftab="history">📜 History</button>
+          <button class="ftab-btn" role="tab" aria-selected="false" data-ftab="journey">📈 Journey &amp; Growth</button>
+          <button class="ftab-btn" role="tab" aria-selected="false" data-ftab="care">💛 Care Hub</button>
+          <button class="ftab-btn" role="tab" aria-selected="false" data-ftab="family">🌍 Family &amp; 50 Languages</button>
+        </div>
+
+        <!-- Tab 1: Home -->
+        <div class="feature-panel active" data-fpanel="home">
+          <div>
+            <h3>One-tap logging built for tired hands</h3>
+            <p>Start a live nursing or sleep timer in one tap, see exactly when the last feed or diaper happened, and get calm explainable nap predictions.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">✓</span><span><strong>12 Activity Tiles:</strong> Breastfeeding (L/R live timer), Bottle (breast milk / formula / fortified), Sleep (Nap &amp; Night), Diaper, Pumping, Solids, Growth, Temp, Medicine, Bath, Tummy Time &amp; Notes.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Smart Insights Carousel:</strong> Explainable Next Nap Window + Pattern Detective alerts right below your sleep card.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Custom Day / Night Schedule:</strong> Set your family's daytime nap vs. nighttime window so sleep splits accurately.</span></li>
+            </ul>
+          </div>
+          <div class="feature-cards-mini">
+            <div class="mini-box"><div class="em">⏱️</div><strong>Live Timers</strong><span>Switch L/R breast seamlessly or pause &amp; resume sleep anytime.</span></div>
+            <div class="mini-box"><div class="em">💤</div><strong>Next Nap Window</strong><span>Transparently calculated from your baby's actual wake windows.</span></div>
+            <div class="mini-box"><div class="em">🔍</div><strong>Pattern Detective</strong><span>Gently spots unusual stretches, fever clusters, or diaper drops.</span></div>
+            <div class="mini-box"><div class="em">🎨</div><strong>Adaptive Themes</strong><span>Terracotta, Boy Blue, Girl Pink + crisp Light &amp; Dark modes.</span></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: History -->
+        <div class="feature-panel" data-fpanel="history">
+          <div>
+            <h3>A compact, scannable daily timeline</h3>
+            <p>Find any feed, nap, or diaper in seconds — whether you're handing off to your partner or answering your pediatrician's questions.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">✓</span><span><strong>Collapsible Day Summaries:</strong> Sticky daily headers show total feeds, nap/night sleep, and diapers at a glance.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Caregiver Attribution &amp; Filters:</strong> Filter by activity type, date, search keyword, or who logged it (<em>by Mom / by Dad</em>).</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Quick Duplicate &amp; Full Audit Log:</strong> Long-press any row to <em>Log again</em>, plus a full audit trail of edits and soft-deletes.</span></li>
+            </ul>
+          </div>
+          <div class="feature-cards-mini">
+            <div class="mini-box"><div class="em">📅</div><strong>Date Stepper</strong><span>Jump to any past day or step backward day by day effortlessly.</span></div>
+            <div class="mini-box"><div class="em">👩‍👦</div><strong>Caregiver Tags</strong><span>Every synced entry clearly shows who logged or updated it.</span></div>
+            <div class="mini-box"><div class="em">⚡</div><strong>Log Again</strong><span>Repeat common bottle volumes or routines in a single long-press.</span></div>
+            <div class="mini-box"><div class="em">📋</div><strong>Audit Trail</strong><span>Nothing mysteriously disappears — full transparent history.</span></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Journey -->
+        <div class="feature-panel" data-fpanel="journey">
+          <div>
+            <h3>Visual insights &amp; WHO growth curves — unlocked free</h3>
+            <p>Spot sleep consolidation, feeding rhythms, and growth percentiles across 7 days, 30 days, 3 months, 6 months, or overall.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">✓</span><span><strong>24-Hour Daily Rhythm Heatmap:</strong> Instantly visualize when naps, night sleep, and feeds cluster across days.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>WHO Sex-Specific Growth Curves:</strong> Track Weight, Length, and Head Circumference with live kg/lb &amp; cm/in switching and weight prediction.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Milk Source &amp; Sleep Breakdowns:</strong> Nap vs. Night stacked bars plus Breast Milk vs. Formula vs. Fortified volumes.</span></li>
+            </ul>
+          </div>
+          <div class="feature-cards-mini">
+            <div class="mini-box"><div class="em">📈</div><strong>WHO Percentiles</strong><span>Official sex-specific growth bands plus corrected preemie age support.</span></div>
+            <div class="mini-box"><div class="em">🗓️</div><strong>24h Rhythm Map</strong><span>See bedtime drift and morning wake patterns in one glance.</span></div>
+            <div class="mini-box"><div class="em">🥛</div><strong>Milk Breakdown</strong><span>Clear ml/oz split across breast milk, formula &amp; fortified feeds.</span></div>
+            <div class="mini-box"><div class="em">🌙</div><strong>Nap vs. Night</strong><span>Daily stacked sleep bars with true active-day averages.</span></div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Care Hub -->
+        <div class="feature-panel" data-fpanel="care">
+          <div>
+            <h3>A complete Care Hub for every stage</h3>
+            <p>Go far beyond basic timers with practical tools parents actually open every week — including a private space strictly for Mom.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">✓</span><span><strong>Health &amp; Visits:</strong> Doctor Visits with Calendar handoff &amp; 1-tap Visit Prep Brief, Daily Meds &amp; Fever Safety, Handover Mode, and collaborative Family Notes &amp; Announcements.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Milestones &amp; Solids:</strong> Interactive 20-Tooth Teething Chart, 100 First Foods + Top-9 Allergen (0/3 → 3/3) tracker, Size &amp; Gear Board, and What to Expect (11 stages).</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Strictly Local Private Mom Check-In:</strong> Stored in an isolated on-device database — never synced to Drive and never shared.</span></li>
+            </ul>
+          </div>
+          <div class="feature-cards-mini">
+            <div class="mini-box"><div class="em">🦷</div><strong>Teething Chart</strong><span>Interactive 20-tooth upper &amp; lower arch synced with family.</span></div>
+            <div class="mini-box"><div class="em">🥑</div><strong>100 First Foods</strong><span>Cultural staples + Top-9 Allergen 3-exposure safety tracking.</span></div>
+            <div class="mini-box"><div class="em">🗓️</div><strong>Doctor Visits</strong><span>Auto-collects Doctor Question notes into a 1-tap Prep Brief.</span></div>
+            <div class="mini-box"><div class="em">💜</div><strong>Private Mom Space</strong><span>100% local-only check-in — physically isolated from sync.</span></div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Family & 50 Languages -->
+        <div class="feature-panel" data-fpanel="family">
+          <div>
+            <h3>Built for global families — every phone in its own language</h3>
+            <p>Grandparents can read logs in Tamil, Hindi, Spanish, Arabic, or Japanese while Mom and Dad log in English — on the exact same shared family file.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">✓</span><span><strong>50 Offline Global Languages:</strong> Instant per-device language switching with automatic RTL mirroring for Arabic, Urdu, Persian &amp; Hebrew.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Owner-Controlled Sharing:</strong> Invite via WhatsApp link or in-person QR code; approve joiners explicitly and assign Editor or View-Only roles.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>True Data Ownership:</strong> Lossless CSV v2 &amp; full JSON backup/restore anytime — your data is never held hostage.</span></li>
+            </ul>
+          </div>
+          <div class="feature-cards-mini">
+            <div class="mini-box"><div class="em">🌐</div><strong>50 Languages</strong><span>100% offline translations with zero restart required.</span></div>
+            <div class="mini-box"><div class="em">👁️</div><strong>View-Only Mode</strong><span>Let grandparents follow along safely without accidental edits.</span></div>
+            <div class="mini-box"><div class="em">📱</div><strong>QR &amp; Invite Links</strong><span>Seamless join flow across Android &amp; iPhone browsers.</span></div>
+            <div class="mini-box"><div class="em">📤</div><strong>CSV v2 &amp; JSON</strong><span>Open, readable backups you can keep forever.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Backend Privacy Architecture -->
+    <section id="privacy" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Zero-Backend Architecture</div>
+          <h2>Your Google Drive is the cloud. We never touch your data.</h2>
+          <p>KuttyBaby Tracker operates on a single shared file (<code>KuttyBaby/kuttybaby-family.json</code>) inside the primary parent's own Google Drive using Google's narrowest per-file permission.</p>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="node-icon">📱</div>
+            <h3>Primary Parent's Phone</h3>
+            <p>Offline-first local database logs instantly with zero internet required.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">⇄</div>
+          <div class="arch-node center-node">
+            <div class="node-icon">☁️</div>
+            <h3>Your Own Google Drive</h3>
+            <p>One file: <strong>kuttybaby-family.json</strong>.<br/>Narrow <code>drive.file</code> scope — KuttyBaby cannot see any other file in your Drive.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">⇄</div>
+          <div class="arch-node">
+            <div class="node-icon">👨‍👩‍👧</div>
+            <h3>Partner &amp; Caregivers</h3>
+            <p>Android, iPhone, or Desktop sync live via conflict-free merges after Owner approval.</p>
+          </div>
+        </div>
+
+        <div class="never-strip">
+          <div class="never-item">🚫 No developer servers</div>
+          <div class="never-item">🚫 No Firebase or analytics</div>
+          <div class="never-item">🚫 No ads or data brokers</div>
+          <div class="never-item">🚫 No access to other Drive files</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Platform Section -->
+    <section id="platforms" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Works Everywhere Your Family Does</div>
+          <h2>Android, iPhone, iPad &amp; Desktop — seamlessly synced</h2>
+          <p>One parent on Android and the other on iPhone? No problem. Both read and merge the exact same Google Drive family file.</p>
+        </div>
+
+        <div class="platform-grid">
+          <div class="platform-card">
+            <div>
+              <span class="platform-tag">Native Android App</span>
+              <h3>Android (Google Play)</h3>
+              <p>Native Kotlin &amp; Jetpack Compose app with offline Room database, 1-second foreground sync, 15-minute background WorkManager sync, lock-screen live timers, and home-screen widget.</p>
+              <ul class="step-list">
+                <li><strong>1.</strong> Install KuttyBaby Tracker on Android 9+.</li>
+                <li><strong>2.</strong> Create your baby profile &amp; connect Google Drive.</li>
+                <li><strong>3.</strong> Share a 1-tap invite link or QR code with family.</li>
+              </ul>
+            </div>
+            <a href="#faq" class="btn btn-primary">📱 Play Store Launch Preparing</a>
+          </div>
+
+          <div class="platform-card">
+            <div>
+              <span class="platform-tag">iPhone &amp; iPad Web App</span>
+              <h3>iPhone / Safari (PWA)</h3>
+              <p>Full-screen installable web app — no App Store paywall, zero account creation, and 100% compatible with Android's <code>kuttybaby-family.json</code>.</p>
+              <ul class="step-list">
+                <li><strong>1.</strong> Open the Web App in Safari on your iPhone.</li>
+                <li><strong>2.</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
+                <li><strong>3.</strong> Sign in with Google &amp; select your family file once.</li>
+              </ul>
+            </div>
+            <a href="./app/" class="btn btn-primary">🍎 Open iPhone / Web App →</a>
+          </div>
+
+          <div class="platform-card">
+            <div>
+              <span class="platform-tag">Mac, Windows &amp; Chromebook</span>
+              <h3>Desktop Browser</h3>
+              <p>Review growth curves, export backups, or log from your laptop while working — everything stays synced with every phone in the family.</p>
+              <ul class="step-list">
+                <li><strong>1.</strong> Open in Chrome, Safari, Edge, or Firefox.</li>
+                <li><strong>2.</strong> Install as a desktop app or bookmark the tab.</li>
+                <li><strong>3.</strong> Export full CSV v2 / JSON backups anytime.</li>
+              </ul>
+            </div>
+            <a href="./app/" class="btn btn-secondary">💻 Launch in Browser →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Honest Comparison</div>
+          <h2>How KuttyBaby Tracker compares</h2>
+          <p>Why pay monthly subscriptions to hand over your child's earliest health data to third-party servers?</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="kb-col">KuttyBaby Tracker</th>
+                <th>Typical Subscription Trackers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Price</strong></td>
+                <td class="kb-col">$0 forever — zero paywalls</td>
+                <td class="other-col">$60 – $120 / year ("Plus / Premium")</td>
+              </tr>
+              <tr>
+                <td><strong>Where your baby's data lives</strong></td>
+                <td class="kb-col">Strictly your phone &amp; your own Google Drive</td>
+                <td class="other-col">Company cloud servers you don't control</td>
+              </tr>
+              <tr>
+                <td><strong>Ads, tracking &amp; analytics</strong></td>
+                <td class="kb-col">Zero ads, zero analytics, zero review nags</td>
+                <td class="other-col">Analytics, upsell banners &amp; marketing emails</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-caregiver family sync</strong></td>
+                <td class="kb-col">Free — Owner approval + Editor / View-Only roles</td>
+                <td class="other-col">Requires proprietary cloud accounts</td>
+              </tr>
+              <tr>
+                <td><strong>Sleep prediction &amp; WHO charts</strong></td>
+                <td class="kb-col">All included free from day one</td>
+                <td class="other-col">Often locked behind paid tiers</td>
+              </tr>
+              <tr>
+                <td><strong>Android + iPhone mixed families</strong></td>
+                <td class="kb-col">Yes — shared Google Drive file across both</td>
+                <td class="other-col">Varies; often tied to platform subscriptions</td>
+              </tr>
+              <tr>
+                <td><strong>Full data export &amp; portability</strong></td>
+                <td class="kb-col">1-tap lossless CSV v2 &amp; JSON backup anytime</td>
+                <td class="other-col">Often restricted or summary-only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Common Questions</div>
+          <h2>Straight answers, zero fine print</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is KuttyBaby Tracker really 100% free? What's the catch?</summary>
+            <p>There is no catch. Because KuttyBaby Tracker has zero backend servers, there are no monthly cloud database bills to pass on to parents. It was built by parents for parents — we may add an optional, never-prompted tip jar in the future, but every feature stays free forever.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can KuttyBaby read my other Google Drive photos or documents?</summary>
+            <p>No. KuttyBaby exclusively requests Google's narrow, non-sensitive <code>drive.file</code> scope. Google itself enforces that the app can only access the single <code>kuttybaby-family.json</code> file it creates or that you explicitly select once via Google Picker — nothing else in your Drive is visible.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>My partner uses an iPhone and I use Android — will our logs sync live?</summary>
+            <p>Yes! The Android app and the Web / iPhone app read and merge the exact same <code>kuttybaby-family.json</code> file in your Google Drive using optimistic version checks, so offline edits from both phones merge cleanly without overwriting each other.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work without internet?</summary>
+            <p>Yes. KuttyBaby Tracker is offline-first — every feed, nap, diaper, and milestone saves locally right away and syncs automatically to Google Drive the moment you're back online.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is the Private Mom Check-In ever shared with other caregivers?</summary>
+            <p>Never. On Android it lives in a physically separate local-only database (verified by automated tests) and is strictly excluded from Google Drive sync, family sharing, and CSV/JSON exports.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I delete my data if I stop using KuttyBaby Tracker?</summary>
+            <p>Since we hold zero data on any developer server, deleting your data is completely in your hands: uninstall the app (or clear browser storage) and delete the <code>KuttyBaby</code> folder from your own Google Drive. See our <a href="./data-deletion.html" style="color:var(--accent);font-weight:700;text-decoration:underline;">Data Deletion guide</a> for step-by-step details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-mark">
+            <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#kb-mark"/></svg>
+          </div>
+          <h2>Ready for a calmer, private baby tracker?</h2>
+          <p>Start logging in seconds — keep your baby's earliest memories strictly in your own Google Drive, shared effortlessly with the people who love them.</p>
+          <div class="cta-actions">
+            <a href="./app/" class="btn btn-white btn-lg">🌐 Open Web / iPhone App</a>
+            <a href="./join.html" class="btn btn-ghost-white btn-lg">👨‍👩‍👧 Join a Shared Family</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Google OAuth-Ready Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="#top" class="brand-link">
+          <span class="brand-badge">
+            <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#kb-mark"/></svg>
+          </span>
+          <span>KuttyBaby Tracker</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="./app/">Web / iPhone App</a>
+          <a href="./join.html">Join Family</a>
+          <a href="./picker.html">Drive File Picker</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Built with ❤️ for parents · 100% free, zero servers, zero ads.</span>
+        <span>All synced family logs remain strictly inside your own Google Drive.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const modeBtn = document.getElementById("mode-toggle");
+      const swatches = document.querySelectorAll("[data-set-palette]");
+      const tabBtns = document.querySelectorAll("[data-ftab]");
+      const tabPanels = document.querySelectorAll("[data-fpanel]");
+
+      function applyMode(mode) {
+        if (mode === "dark") {
+          root.setAttribute("data-mode", "dark");
+          modeBtn.textContent = "☀️";
+        } else {
+          root.removeAttribute("data-mode");
+          modeBtn.textContent = "🌙";
+        }
+      }
+
+      let currentMode = "light";
+      try {
+        const saved = localStorage.getItem("kuttybaby.site.mode");
+        if (saved === "dark" || saved === "light") currentMode = saved;
+      } catch {}
+      applyMode(currentMode);
+
+      modeBtn.addEventListener("click", () => {
+        currentMode = currentMode === "dark" ? "light" : "dark";
+        applyMode(currentMode);
+        try { localStorage.setItem("kuttybaby.site.mode", currentMode); } catch {}
+      });
+
+      swatches.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pal = btn.getAttribute("data-set-palette");
+          swatches.forEach((b) => b.classList.toggle("active", b === btn));
+          if (pal === "default") root.removeAttribute("data-palette");
+          else root.setAttribute("data-palette", pal);
+        });
+      });
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-ftab");
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          tabPanels.forEach((p) => {
+            p.classList.toggle("active", p.getAttribute("data-fpanel") === key);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

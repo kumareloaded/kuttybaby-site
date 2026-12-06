@@ -1,11 +1,16 @@
-const CACHE_NAME = "kuttybaby-pwa-v1";
+const CACHE_NAME = "kuttybaby-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.css",
   "./drive-sync.js",
   "./app.js",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {

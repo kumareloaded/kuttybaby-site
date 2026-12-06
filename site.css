@@ -568,6 +568,217 @@ button { font: inherit; cursor: pointer; }
   line-height: 1.55;
 }
 
+/* --- 3-Card Standout Spotlight (Voice, Your Data Your AI, Migration) --- */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.spotlight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent);
+}
+
+.spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.spotlight-card h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.spotlight-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+.spotlight-example {
+  margin-top: auto;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.spotlight-example strong { color: var(--accent); }
+
+/* --- Complete Filterable Feature Directory (All 57 Features) --- */
+.dir-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dir-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.dir-search {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dir-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.dir-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dir-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+
+.dir-pill:hover { border-color: var(--accent); color: var(--accent); }
+.dir-pill.active {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: #FFFFFF;
+}
+
+.dir-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.dir-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dir-card.hidden { display: none; }
+
+.dir-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dir-cat {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-tint);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.dir-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-card h4 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.dir-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.dir-toggle-wrap {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.dir-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--dim);
+  font-size: 15px;
+  display: none;
+}
+
 /* --- Interactive 5-Tab Feature Tour --- */
 .feature-tabs {
   display: flex;
@@ -949,6 +1160,8 @@ button { font: inherit; cursor: pointer; }
   .hero-sub { margin-inline: auto; }
   .hero-ctas, .trust-row { justify-content: center; }
   .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .spotlight-grid { grid-template-columns: 1fr; }
+  .dir-grid { grid-template-columns: repeat(2, 1fr); }
   .feature-panel.active { grid-template-columns: 1fr; padding: 26px 22px; }
   .arch-flow { grid-template-columns: 1fr; }
   .arch-arrow { transform: rotate(90deg); }
@@ -972,6 +1185,7 @@ button { font: inherit; cursor: pointer; }
   .hero-ctas .btn { width: 100%; white-space: normal; }
   .section { padding: 48px 0; }
   .pillars-grid { grid-template-columns: 1fr; }
+  .dir-grid { grid-template-columns: 1fr; }
   .feature-cards-mini { grid-template-columns: 1fr; }
   .never-strip { grid-template-columns: 1fr; }
   .compare-table th, .compare-table td { padding: 12px 12px; font-size: 13px; }

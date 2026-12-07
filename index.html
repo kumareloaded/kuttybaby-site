@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KuttyBaby Tracker — Free, Private Baby Tracker Synced in Your Own Google Drive</title>
-  <meta name="description" content="100% free, zero-backend baby tracker with 58 features: offline voice logging, Your Data Your AI, WHO/CDC/Fenton growth curves, Care Hub, 50 languages, Huckleberry & Nara import, and real-time Google Drive family sync." />
+  <meta name="description" content="100% free, zero-backend baby tracker with 61 features across 8 categories: offline voice logging, Your Data Your AI, WHO/CDC/Fenton NICU growth curves, Care Hub, 50 languages, unlimited caregivers, Huckleberry & Nara import, and live Google Drive sync." />
   <meta name="theme-color" content="#B83C22" />
   <meta property="og:title" content="KuttyBaby Tracker — Free, Private Baby Tracker" />
-  <meta property="og:description" content="58 features paid baby trackers charge $10/month for — offline voice logging, Your Data Your AI, Care Hub, WHO growth curves, 50 languages & live Google Drive family sync. 100% free forever." />
+  <meta property="og:description" content="61 features paid baby trackers charge $10/month for — offline voice logging, Your Data Your AI, Care Hub, WHO/CDC/Fenton growth curves, unlimited caregivers, 50 languages & live Google Drive sync. 100% free forever." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -36,7 +36,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#all-features">All 58 Features</a>
+        <a href="#all-features">All 61 Features</a>
         <a href="#privacy">Privacy</a>
         <a href="#platforms">Android &amp; iPhone</a>
         <a href="#compare">Compare</a>
@@ -58,7 +58,7 @@
           <div class="eyebrow">✨ 100% Free Forever · Zero Servers · Zero Ads</div>
           <h1>The private baby tracker that lives in <span>your own Google Drive</span>.</h1>
           <p class="hero-sub">
-            58 thoughtfully built features — from offline voice quick-log and “Your Data, Your AI” to WHO growth curves, a complete Care Hub, and real-time family sharing across Android, iPhone, and Desktop. Everything paid apps lock behind $10/month paywalls, free forever.
+            61 thoughtfully built features — from offline voice quick-log, “Your Data, Your AI,” and WHO/CDC/Fenton growth charts to a complete Care Hub, unlimited caregivers, and real-time Google Drive sync across Android, iPhone, and Desktop. Everything paid apps lock behind $10/month paywalls, free forever.
           </p>
 
           <div class="hero-ctas">
@@ -190,7 +190,7 @@
           <div class="pillar-card">
             <div class="pillar-icon">🎁</div>
             <h3>Free Forever. Zero Catch.</h3>
-            <p>All 58 features — voice logging, AI summaries, WHO charts, sleep predictions, and the full Care Hub — unlocked from day one.</p>
+            <p>All 61 features — voice logging, AI summaries, WHO/CDC/Fenton charts, unlimited caregivers, and the full Care Hub — unlocked from day one.</p>
           </div>
         </div>
       </div>
@@ -350,39 +350,25 @@
       </div>
     </section>
 
-    <!-- Complete Filterable & Searchable Feature Directory (All 57 Features) -->
+    <!-- Complete Grouped Collapsible Feature Directory (All 61 Features, High -> Low) -->
     <section id="all-features" class="section">
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">Complete Feature Directory</div>
-          <h2>All 58 features — every single one 100% free</h2>
-          <p>Filter by category or search for anything — like <em>voice</em>, <em>Gemini</em>, <em>Huckleberry</em>, <em>allergen</em>, <em>preemie</em>, <em>twins</em>, or <em>Mom</em>.</p>
+          <h2>All 61 features — grouped by category, 100% free</h2>
+          <p>Sorted from highest-impact essentials down to the thoughtful minute touches that make 3 AM parenting calmer. Click any category to expand, or search for anything below.</p>
         </div>
 
         <div class="dir-controls">
-          <div class="dir-search-row">
-            <input id="dir-search" class="dir-search" type="search" placeholder="🔍 Search all 58 features (e.g., voice, WHO, teething, Nara, Tamil)..." aria-label="Search all 58 features" />
+          <div class="dir-toolbar">
+            <input id="dir-search" class="dir-search" type="search" placeholder="🔍 Search all 61 features (e.g., voice, NICU, scale, Huckleberry, Gemini, Tamil)..." aria-label="Search all 61 features" />
+            <button id="dir-expand-all" type="button" class="btn btn-secondary btn-sm">Expand all 8 categories ⌄</button>
           </div>
-
-          <div class="dir-pills" role="tablist" aria-label="Filter features by category">
-            <button type="button" class="dir-pill active" data-dcat="all">All (58)</button>
-            <button type="button" class="dir-pill" data-dcat="logging">🎙️ Logging &amp; Voice (10)</button>
-            <button type="button" class="dir-pill" data-dcat="analytics">📈 Analytics &amp; Growth (9)</button>
-            <button type="button" class="dir-pill" data-dcat="ai">🤖 Your Data, Your AI (4)</button>
-            <button type="button" class="dir-pill" data-dcat="care">💛 Care Hub (14)</button>
-            <button type="button" class="dir-pill" data-dcat="history">📜 History &amp; Audit (5)</button>
-            <button type="button" class="dir-pill" data-dcat="sync">☁️ Family &amp; Sync (8)</button>
-            <button type="button" class="dir-pill" data-dcat="global">🌍 Global &amp; Migration (8)</button>
-          </div>
+          <div id="dir-count" class="dir-count">61 features across 8 categories — tap any category to view</div>
         </div>
 
-        <div id="dir-count" class="dir-count">Showing 12 of 58 features</div>
-        <div id="dir-grid" class="dir-grid"></div>
-        <div id="dir-empty" class="dir-empty">No features matched that search — try another keyword like <strong>sleep</strong>, <strong>voice</strong>, <strong>AI</strong>, or <strong>Drive</strong>.</div>
-
-        <div class="dir-toggle-wrap">
-          <button id="dir-toggle" type="button" class="btn btn-secondary">Show all 58 features ⌄</button>
-        </div>
+        <div id="cat-groups" class="cat-groups"></div>
+        <div id="dir-empty" class="dir-empty">No features matched that search — try another keyword like <strong>voice</strong>, <strong>NICU</strong>, <strong>AI</strong>, <strong>scale</strong>, or <strong>Huckleberry</strong>.</div>
       </div>
     </section>
 
@@ -500,7 +486,7 @@
             <tbody>
               <tr>
                 <td><strong>Price</strong></td>
-                <td class="kb-col">$0 forever — all 58 features unlocked</td>
+                <td class="kb-col">$0 forever — all 61 features unlocked</td>
                 <td class="other-col">$60 – $120 / year (“Plus / Premium”)</td>
               </tr>
               <tr>
@@ -520,7 +506,7 @@
               </tr>
               <tr>
                 <td><strong>Multi-caregiver family sync</strong></td>
-                <td class="kb-col">Free — Owner approval, Editor/View-Only &amp; QR codes</td>
+                <td class="kb-col">Unlimited caregivers free — Edit/View-Only &amp; QR codes</td>
                 <td class="other-col">Requires proprietary cloud accounts</td>
               </tr>
               <tr>
@@ -560,7 +546,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Is KuttyBaby Tracker really 100% free? What's the catch?</summary>
-            <p>There is no catch. Because KuttyBaby Tracker has zero backend servers, there are no monthly cloud database bills to pass on to parents. It was built by parents for parents — we may add an optional, never-prompted tip jar later, but all 58 features stay free forever.</p>
+            <p>There is no catch. Because KuttyBaby Tracker has zero backend servers, there are no monthly cloud database bills to pass on to parents. It was built by parents for parents — we may add an optional, never-prompted tip jar later, but all 61 features stay free forever.</p>
           </details>
 
           <details class="faq-item">
@@ -626,7 +612,7 @@
         </a>
 
         <div class="footer-links">
-          <a href="#all-features">All 58 Features</a>
+          <a href="#all-features">All 61 Features</a>
           <a href="./app/">Web / iPhone App</a>
           <a href="./join.html">Join Family</a>
           <a href="./picker.html">Drive File Picker</a>
@@ -699,154 +685,249 @@
         });
       });
 
-      // --- Complete 57-Feature Filterable & Searchable Directory ---
-      const ALL_FEATURES = [
-        // 1. Logging & Voice (10)
-        { cat: "logging", label: "Logging & Voice", t: "Hands-Free Offline Voice Quick-Log", d: "In-app offline SpeechRecognizer + pin-able shortcut parses multi-event sentences, timers, spoken numbers, relative/clock times, diaper tags, allergens & auto °C/°F temps." },
-        { cat: "logging", label: "Logging & Voice", t: "5-Second Hands-Free Auto-Save + Safety Guard", d: "Hands-free countdown with 1-tap Edit/Undo, automatically blocked if a Medicine Safety lock triggers, plus optional offline TTS confirmation auto-muted in Quiet Hours." },
-        { cat: "logging", label: "Logging & Voice", t: "12+ Structured Activity Types", d: "Breastfeeding, Bottle (breast milk/formula/fortified/combo), Sleep, Diaper (color/consistency/blowout/rash), Pump, Solids, Growth, Temp, Meds, Vaccines, Activity & Milestones." },
-        { cat: "logging", label: "Logging & Voice", t: "Center Thumb-Zone 2×3 Quick-Action Grid", d: "Merges “Since Last” elapsed status with 1-tap logging and hold-to-repeat (suggested next breast side, quick bottle repeat with confirm guard, wet diaper & pump repeat)." },
-        { cat: "logging", label: "Logging & Voice", t: "Live Multi-Caregiver Breastfeeding Timer", d: "Independent Left & Right timers synced live across family devices with Pause/Resume, Switch Side, Done & Abort confirmation." },
-        { cat: "logging", label: "Logging & Voice", t: "Calm 3-State Sleep Status Card", d: "Awake state with Wake-Window progress bar & 1h Resume Last, serene auto-quiet Idle past 24h, and Active Sleep with auto Nap/Night split, Edit & Wake up." },
-        { cat: "logging", label: "Logging & Voice", t: "Lock-Screen Live Timer Notifications", d: "Monitor and control active Sleep and Nursing timers directly from your Android notification shade and lock screen." },
-        { cat: "logging", label: "Logging & Voice", t: "Auto-Pinned Fever & Medicine Safety Banner", d: "Automatically pins beneath the baby header across caregivers during fever (≥38.0°C / 100.4°F in 24h) or active dose intervals; disappears once healthy." },
-        { cat: "logging", label: "Logging & Voice", t: "Today So Far Compact Strip", d: "Midnight-to-now snapshot of Feeds, Bottle volume (ml/oz), Sleep (☀️ Nap · 🌙 Night split), and Diapers on one clean card." },
-        { cat: "logging", label: "Logging & Voice", t: "Expandable Baby Age Header & Twins Switcher", d: "Tap to expand exact baby age down to seconds, Preemie Corrected Age support, and instant switching between multiple babies or twins." },
-
-        // 2. Analytics & Growth (9)
-        { cat: "analytics", label: "Analytics & Growth", t: "Unified Loop-Swipeable Insights Carousel", d: "Infinite-loop card combining Pattern Detective and Next Nap Window, updating live as new logs come in." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Explainable Sleep Prediction (Next Nap Window)", d: "Transparent wake-window estimate calculated from your baby's age and recent sleep rhythm — never a black-box guess." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Pattern Detective", d: "Gently flags worth-noticing shifts like unusual feed gaps, diaper drops, fever clusters, or changing daily patterns." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Flexible Time Ranges + Weekly & Monthly Recaps", d: "Switch across 7d, 30d, 2m, 3m, 6m & Overall with true active-day averages and periodic Journey recaps." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Daily Sleep — Naps vs. Night Stacked Bars", d: "Interactive bar chart visualizing daytime naps vs. nighttime sleep totals across your chosen range." },
-        { cat: "analytics", label: "Analytics & Growth", t: "24-Hour Daily Rhythm Heatmap", d: "7-day / 14-day multi-day heatmap with All/Sleep/Feeds/Diapers filter and accurate midnight-split sleep spans." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Daily Feeds & Diapers Interactive Chart", d: "Non-overlapping buckets with tap-to-inspect tooltips and decimal daily averages." },
-        { cat: "analytics", label: "Analytics & Growth", t: "Milk Source Breakdown Stacked Chart", d: "Compare Breast Milk vs. Formula vs. Fortified bottle volumes, percentages & nursing counts with an inline ml/oz toggle." },
-        { cat: "analytics", label: "Analytics & Growth", t: "WHO / CDC / Fenton Growth Curves & Prediction", d: "Sex-specific Weight, Length & Head percentiles, Preemie Corrected Age mode, live kg/lb & cm/in switchers, and Weight Growth Prediction." },
-
-        // 3. Your Data, Your AI (4)
-        { cat: "ai", label: "Your Data, Your AI", t: "Live “Connect & Forget” Google Drive AI Summary", d: "Automatically maintains a clean, AI-readable summary (KuttyBaby/kuttybaby-ai-summary.md) right inside your own Google Drive." },
-        { cat: "ai", label: "Your Data, Your AI", t: "1-Tap Baby Name Anonymization", d: "Toggle anonymization to strip your baby's name before generating prompts or syncing your Drive AI summary." },
-        { cat: "ai", label: "Your Data, Your AI", t: "1-Tap Focused AI Prompt Exporter (7d / 14d / 30d)", d: "Copy or share structured context prompts tailored for Sleep, Feeding, Growth, Doctor Visit prep, or General questions." },
-        { cat: "ai", label: "Your Data, Your AI", t: "Built-In Guides for Gemini, ChatGPT, Claude, Muse & Grok", d: "Step-by-step instructions to connect your favorite AI assistant — zero KuttyBaby AI paywalls or server bills." },
-
-        // 4. Care Hub (13)
-        { cat: "care", label: "Care Hub", t: "Smart “Needs Attention Today” Strip", d: "Automatically surfaces active Family Announcements, upcoming Doctor Visits (within 3 days), due daily drops, low stock & expiring milk." },
-        { cat: "care", label: "Care Hub", t: "Daily Meds & Medicine Safety Lock", d: "Daily drops/vitamins checklist plus minimum-interval safety locks shared across caregivers and enforced in Voice Quick-Log." },
-        { cat: "care", label: "Care Hub", t: "CDC / IAP / NHS Vaccine Schedule Templates", d: "Structured vaccine logging with standard regional templates plus injection site and lot number tracking." },
-        { cat: "care", label: "Care Hub", t: "Handover Mode (On Duty)", d: "Coordinate caregiving shifts with synced On Duty caregiver status, start time, and shift handover notes." },
-        { cat: "care", label: "Care Hub", t: "Collaborative Notes, Checklists & Announcements", d: "4 privacy scopes (Personal local-only, Chosen Caregivers, Shared with All, Family Announcements) with interactive checklists & caregiver replies." },
-        { cat: "care", label: "Care Hub", t: "Doctor Visits, Calendar & Visit Prep Brief", d: "Synced visits, auto-linked Doctor Questions, zero-permission Calendar handoff, 24h/2h reminders & 1-tap shareable Visit Prep Brief." },
-        { cat: "care", label: "Care Hub", t: "Milk Stash (FIFO Freezer Inventory)", d: "Track pumped breast milk bags by date, volume, and First-In-First-Out expiry alerts." },
-        { cat: "care", label: "Care Hub", t: "Formula Trials Tracker", d: "Compare formula brands, tolerance, digestion notes, and reaction history side by side." },
-        { cat: "care", label: "Care Hub", t: "Cost & Stock Radar", d: "Track diaper, wipe, and formula inventory, burn rate, low-supply warnings, and monthly costs." },
-        { cat: "care", label: "Care Hub", t: "Size & Gear Board + Day 1–30 Newborn Reference", d: "Unit-aware diaper, clothes, nipple-flow & sleep-gear suggestions from weight, height, corrected age & blowout tags, plus synced parent overrides." },
-        { cat: "care", label: "Care Hub", t: "What to Expect Guide (11 Developmental Stages)", d: "Offline corrected-age guide with “Totally Normal Right Now” reassurance, interactive CDC/WHO milestone checklists, play ideas & red-flag pointers." },
-        { cat: "care", label: "Care Hub", t: "Interactive 20-Tooth Baby Teething Chart", d: "Visual upper and lower arch diagram synced live across caregivers as each tooth appears." },
-        { cat: "care", label: "Care Hub", t: "100 First Foods + Top-9 Allergen & Symptom Linking", d: "Curated 100-food checklist with cultural staples, automatic Top-9 Allergen 0/3 → 3/3 tracking from Solids logs, and Allergen-to-Symptom Linking." },
-        { cat: "care", label: "Care Hub", t: "Private Mom Check-In (Strictly Local-Only)", d: "Postpartum wellbeing check-in stored in a physically isolated PrivateDatabase — test-verified to never sync, share, or export." },
-
-        // 5. History & Audit (5)
-        { cat: "history", label: "History & Audit", t: "Slim Pinned History Bar + Date Stepper & Search", d: "Live filtered count, ‹ Today › date stepper & date picker, and collapsible instant keyword search." },
-        { cat: "history", label: "History & Audit", t: "Zero-Scroll Category & Caregiver Filters", d: "Expandable chip tray filtering across all 13 activity categories plus Filter by Caregiver." },
-        { cat: "history", label: "History & Audit", t: "Collapsible Sticky Daily Summary Headers", d: "Sticky day headers showing feeds (volume), nap/night sleep split, and diapers — tap to fold or expand any day." },
-        { cat: "history", label: "History & Audit", t: "Compact Timeline + Long-Press “Log Again”", d: "Caregiver attribution (by Name), live badges, tap-to-edit/soft-delete (locked for Viewers), and 1-hold quick duplicate." },
-        { cat: "history", label: "History & Audit", t: "Full Audit Log & Overwritten Version History", d: "Transparent trail of created, edited, and [DELETED] records with authorship plus conflict-merge history retention." },
-
-        // 6. Family & Sync (8)
-        { cat: "sync", label: "Family & Sync", t: "Zero-Backend Single-File Google Drive Sync", d: "One shared file (KuttyBaby/kuttybaby-family.json) in the primary parent's Drive using Google's narrow non-sensitive drive.file scope." },
-        { cat: "sync", label: "Family & Sync", t: "Optimistic Concurrency & Conflict-Free Merge", d: "Distinct offline edits from multiple caregivers always survive — automatic conflict retries never lose logs." },
-        { cat: "sync", label: "Family & Sync", t: "1s Foreground Poll, 15m Background Sync & 60s Backup", d: "Lightweight ~100-byte version checks while open, immediate upload on edit, 15m WorkManager sync & Drive Storage Meter." },
-        { cat: "sync", label: "Family & Sync", t: "WhatsApp Invite Links, Deferred Deep Links & QR Codes", d: "Share clickable HTTPS invite links (works even if recipient installs after tapping!) or scan an in-person QR code with a 3-step join stepper." },
-        { cat: "sync", label: "Family & Sync", t: "Explicit Primary Parent Approval Gate", d: "Joining caregivers wait on an auto-unlocking screen until the Owner taps Approve on a live ~1-second popup." },
-        { cat: "sync", label: "Family & Sync", t: "Editor vs. View-Only Roles & 1-Tap Revoke", d: "Read-only Viewers are enforced both server-side by Google Drive and in UI; Owners can revoke access and members can leave anytime." },
-        { cat: "sync", label: "Family & Sync", t: "In-App Family Notifications Bell & Overlay", d: "Floating read-only panel showing strictly other caregivers' updates, swipe-to-dismiss, auto-vanishes 5 min after viewing, zero join flood." },
-        { cat: "sync", label: "Family & Sync", t: "Background Caregiver Alerts, Smart Reminders & Quiet Hours", d: "Smart rescheduling reminders and background alerts that automatically respect your family's Quiet Hours." },
-
-        // 7. Global, Privacy & Migration (8)
-        { cat: "global", label: "Global & Migration", t: "Import from Huckleberry, Nara Baby & Other Apps", d: "Bring months of existing logs cleanly into KuttyBaby with visual preview, timezone confirmation, deduplication & safe batch undo." },
-        { cat: "global", label: "Global & Migration", t: "50 Offline Global Languages + Automatic RTL", d: "Instant per-device language switching across 50 languages (no restart) with full RTL mirroring for Arabic, Urdu, Persian & Hebrew." },
-        { cat: "global", label: "Global & Migration", t: "Extended-Family Roles & Cultural Presets", d: "Mother, Father, Grandmother, Grandfather, Aunt, Uncle, Nanny/Sitter, custom nicknames (Paati, Abuela, Oma) & cultural food staples." },
-        { cat: "global", label: "Global & Migration", t: "Gender-Adaptive Themes + Light & Dark Modes", d: "Warm Terracotta (neutral), Boy Baby Blue & Girl Baby Pink themes in crisp Light and pure Dark modes." },
-        { cat: "global", label: "Global & Migration", t: "Per-Unit Metric / Imperial & Sleep Window Prefs", d: "Independent toggles for ml/oz, kg/lb, cm/in, °C/°F plus customizable Daytime Nap vs. Nighttime sleep hours." },
-        { cat: "global", label: "Global & Migration", t: "Lossless CSV v2 & JSON Full Export / Import", d: "Take your entire baby profile & timeline anywhere anytime, plus auto-backup to Downloads before profile deletion." },
-        { cat: "global", label: "Global & Migration", t: "Cross-Platform Android + iPhone / Desktop PWA", d: "Mixed Android + iPhone families sync effortlessly on the exact same Google Drive file." },
-        { cat: "global", label: "Global & Migration", t: "Non-Destructive Upgrades & Offline Help / FAQ", d: "Explicit Room database migrations guarantee app updates never wipe your baby's data, backed by built-in offline Help & FAQ." }
+      // --- Complete 61-Feature Grouped Collapsible Directory (8 Categories, High -> Low) ---
+      const FEATURE_CATEGORIES = [
+        {
+          id: "logging",
+          icon: "🎙️",
+          title: "Daily Logging, Voice & Live Timers",
+          sub: "13+ activity trackers, offline voice commands, quick-repeat tiles, live timers & calming daily touches",
+          defaultOpen: true,
+          items: [
+            { t: "13+ Complete Activity Trackers", d: "Breastfeeding (L/R), Bottle (breast milk/formula/fortified/combo), Sleep (Nap & Night), Diaper (wet/dirty/both + color, consistency, blowout & rash), Pumping, Solids, Growth, Temperature, Medicine, Vaccines (CDC/IAP/NHS templates + site & lot), Activities/Tummy Time, Milestones & Symptom Logging." },
+            { t: "Hands-Free Offline Voice & Natural-Language Quick-Log", d: "Speak compound multi-event sentences, live timer commands, spoken numbers, relative/clock times, diaper tags, allergens & auto °C/°F temps offline, plus a pin-able home-screen shortcut." },
+            { t: "5-Second Auto-Save + Medicine Safety Guard", d: "Hands-free countdown with 1-tap Edit/Undo, automatically blocked on Medicine Safety lock warnings, plus optional offline voice confirmation auto-muted in Quiet Hours." },
+            { t: "1-Tap Quick-Repeat & Hold-to-Log Grid", d: "Merges “Since Last” elapsed status with 1-tap logging and hold-to-repeat (suggested next breast side, quick bottle repeat with confirm guard, wet diaper & pump repeat)." },
+            { t: "Calm 3-State Sleep Card & Wake-Window Guide", d: "Live sleep timer with auto Nap/Night split, awake Wake-Window progress bar, 1-hour Resume Last, inline Edit/Abort, and serene auto-quiet Idle past 24 hours." },
+            { t: "Live Multi-Caregiver Breastfeeding Timer", d: "Independent Left & Right timers synced live across family phones with Pause/Resume, Switch Side, Done & Abort confirmation." },
+            { t: "Lock-Screen Live Timer Notifications", d: "Track and control active Sleep & Nursing timers directly from your lock screen and notification shade." },
+            { t: "Auto-Pinned Fever & Medicine Safety Banner", d: "Pins automatically across all caregivers during fever (≥38.0°C / 100.4°F in 24h) or active dose-interval cooldowns; disappears once baby is healthy." },
+            { t: "Today So Far Live Summary Strip", d: "Midnight-to-now snapshot of Feeds, Bottle volume, Sleep (☀️ Nap · 🌙 Night split), and Diapers on one glanceable card." },
+            { t: "Live Baby Age Breakdown (Down to Seconds)", d: "Expandable header showing your baby's live age broken down in months, weeks, days, hours, minutes, and seconds." },
+            { t: "Pinned Live Date & Ticking Clock (With Seconds)", d: "Always-visible top bar with date and live ticking seconds so checking exact feed, nap, or medicine timestamps is effortless." },
+            { t: "Warm Personalized Time-of-Day Greeting", d: "Calm, encouraging greeting tailored to the hour (Good morning, Good afternoon, Good evening, You've got this at 3 AM) and caregiver name." }
+          ]
+        },
+        {
+          id: "sync",
+          icon: "☁️",
+          title: "Real-Time Family Sync, Privacy & Unlimited Sharing",
+          sub: "Zero-backend Google Drive sync, unlimited caregivers with Edit/View roles & live update alerts",
+          defaultOpen: false,
+          items: [
+            { t: "Zero-Backend Single-File Google Drive Sync", d: "Strictly stored on your device and in your own Google Drive (KuttyBaby/kuttybaby-family.json) via Google's narrow drive.file scope — zero developer servers, zero Firebase, zero ads." },
+            { t: "Invite Unlimited Caregivers with Edit / View-Only Permissions", d: "Invite unlimited parents, grandparents, or nannies with Editor or Drive- & UI-enforced View-Only roles, plus 1-tap Revoke & Leave Family." },
+            { t: "Explicit Primary Parent Approval Gate", d: "Joining caregivers wait on an auto-unlocking screen until the Owner taps Approve on a live ~1-second popup." },
+            { t: "1-Second Foreground Sync, 15-Min Background Sync & 60s Backup", d: "Lightweight ~100-byte version checks while open, instant upload on change, WorkManager background sync & Drive Storage Meter." },
+            { t: "Conflict-Free Optimistic Merge", d: "Offline edits from multiple caregivers always survive without overwriting each other, backed by automatic retries." },
+            { t: "WhatsApp Invite Links, Deferred Deep Links & In-Person QR Codes", d: "Clickable invite links (auto-restores even if the recipient installs afterward) and scannable QR codes with a 3-step visual join flow." },
+            { t: "Cross-Platform Android + iPhone & Desktop Web App (PWA)", d: "Mixed Android, iPhone, iPad, and Desktop families sync seamlessly on the exact same Google Drive file." },
+            { t: "Caregiver Update Notifications, Smart Reminders & Quiet Hours", d: "Floating in-app Family Notifications bell (strictly other caregivers' updates, auto-clears 5m after viewing, zero join flood), background alerts, smart rescheduling reminders & Quiet Hours." }
+          ]
+        },
+        {
+          id: "analytics",
+          icon: "📈",
+          title: "Journey Analytics, Growth Curves & Predictions",
+          sub: "WHO/CDC/Fenton NICU growth charts, hospital vs. home scale calibration, percentiles & sleep windows",
+          defaultOpen: false,
+          items: [
+            { t: "Interactive WHO, CDC & Fenton 2013 Growth Curves", d: "Sex-specific Weight, Length & Head Circumference interactive charts with tap-to-inspect data points." },
+            { t: "Pre-Term & NICU Baby Corrected Age Support", d: "Automatic corrected-age calculations and Fenton 2013 preterm charts (24–50 weeks PMA) built specifically for preemies and NICU graduates." },
+            { t: "Hospital vs. Home Scale Comparison & Calibration", d: "Distinguish clinic/hospital vs. home scale weigh-ins so KuttyBaby detects scale offset differences and keeps growth trends accurate." },
+            { t: "Percentiles, Daily Gain Velocity & Growth Projections", d: "Weight Growth Breakdown showing exact percentile, daily gain velocity, and projected growth trajectory." },
+            { t: "Explainable Sleep Window Suggestions (Next Nap Window)", d: "Transparent wake-window guidance calculated from your baby's age and recent sleep rhythm — never a black-box guess." },
+            { t: "Pattern Detective & Loop-Swipeable Insights Carousel", d: "Automatically surfaces worth-noticing shifts (unusual feed gaps, diaper drops, fever clusters, rhythm changes) in one swipeable card." },
+            { t: "7-Day, 30-Day, 2/3/6-Month & Lifetime Journey Recaps", d: "Flexible time windows with Weekly, Monthly & Overall recaps and true active-day daily averages." },
+            { t: "24-Hour Daily Rhythm Heatmap", d: "7-day / 14-day multi-day heatmap with All / Sleep / Feeds / Diapers filters and accurate midnight-split sleep spans." },
+            { t: "Sleep, Feeds & Diapers Interactive Graphs", d: "Stacked Nap vs. Night sleep bars and non-overlapping feeds & diapers graphs with tap-to-inspect tooltips." },
+            { t: "Milk Source Breakdown Graph", d: "Breast Milk vs. Formula vs. Fortified bottle volumes, percentages & nursing counts with an inline ml/oz toggle." }
+          ]
+        },
+        {
+          id: "ai",
+          icon: "🤖",
+          title: "“Your Data, Your AI” — Bring Your Own AI ($0)",
+          sub: "Live Google Drive AI summary + 1-tap focused prompts for Gemini, ChatGPT, Claude, Muse & Grok",
+          defaultOpen: false,
+          items: [
+            { t: "Live “Connect & Forget” Google Drive AI Summary", d: "Automatically maintains a clean AI-readable summary (KuttyBaby/kuttybaby-ai-summary.md) right inside your own Google Drive." },
+            { t: "1-Tap Focused AI Prompt Exporter (7d / 14d / 30d)", d: "Copy or share structured context prompts tailored for Sleep, Feeding, Growth, Doctor Visit prep, or General questions." },
+            { t: "Built-In Guides for Gemini, ChatGPT, Claude, Muse & Grok", d: "Step-by-step setup instructions to connect your choice of AI assistant with zero KuttyBaby AI subscription fees." },
+            { t: "1-Tap Baby Name Anonymization", d: "Optionally mask your baby's name before generating prompts or syncing your Drive AI summary." }
+          ]
+        },
+        {
+          id: "care",
+          icon: "💛",
+          title: "Complete Care Hub & Private Mom Space",
+          sub: "Doctor visits, daily meds, 100 First Foods (regional cuisine), teething, size board & strictly local Mom check-in",
+          defaultOpen: false,
+          items: [
+            { t: "Private Mom Check-In & Personal Notes (Strictly Local-Only)", d: "Postpartum wellbeing check-in & personal notes stored in a physically isolated PrivateDatabase — test-verified to never sync, share, or export." },
+            { t: "Doctor Visits — Appointments, Calendar, Prep Brief & Visit Notes", d: "Synced visits, attach notes/questions directly to a visit, zero-permission Calendar handoff, 24h & 2h reminders, 1-tap Visit Prep Brief & post-visit actions." },
+            { t: "Daily Medicine Notifications, Checklist, Routine & Dose Intervals", d: "Scheduled daily drop/vitamin alerts, interactive med checklist, shared routine tracking & minimum dose-interval safety locks." },
+            { t: "100 First Foods (Regional Cuisine) + Top-9 Allergen & Symptom Linking", d: "Curated 100-food checklist tailored to regional cuisines & cultural staples, automatic Top-9 Allergen 0/3 → 3/3 tracking & Allergen-to-Symptom Linking." },
+            { t: "What to Expect — Weekly & Monthly Expectations & Milestones", d: "11 offline developmental stages matched to corrected age with “Totally Normal Right Now” reassurance, interactive CDC/WHO milestones, play ideas & red-flag pointers." },
+            { t: "Interactive 20-Tooth Baby Teething Chart", d: "Visual upper and lower arch diagram with interactive logging synced live across caregivers." },
+            { t: "Size & Gear Suggestion Board + Newborn Reference", d: "Smart suggestions for diaper size, clothes size, bottle & nipple flow, and sleep gear based on weight, height, corrected age & blowout tags, plus Day 1–30 Reference." },
+            { t: "Personal, Shared & Public Interactive Notes", d: "4 privacy scopes (Personal local-only, Chosen Caregivers, Shared with All, Public Family Announcements) with interactive checklists & caregiver replies." },
+            { t: "Smart “Needs Attention Today” Strip", d: "Automatically surfaces active announcements, upcoming Doctor Visits (within 3 days), due Daily Meds, low stock & expiring freezer milk." },
+            { t: "Milk Stash Inventory (FIFO Freezer Tracker)", d: "Track pumped breast milk bags by date, volume, storage age & First-In-First-Out expiry alerts." },
+            { t: "Formula Trials Tracker", d: "Compare formula brands, baby's tolerance, digestion notes & reaction history side by side." },
+            { t: "Handover Mode (On Duty)", d: "Smooth shift handovers between Mom, Dad, and caregivers with On Duty status, timestamp & handover notes." },
+            { t: "Cost & Stock Radar", d: "Track diaper, wipe & formula inventory, burn rate, low-stock warnings & monthly spending." }
+          ]
+        },
+        {
+          id: "history",
+          icon: "📜",
+          title: "Full History, Editing & Audit Transparency",
+          sub: "Filterable timeline, edit past data anytime, collapsible day summaries & full audit logs",
+          defaultOpen: false,
+          items: [
+            { t: "Full Filterable History Timeline", d: "Filter across all 13+ activity categories, caregiver filter chips, Date Picker / ‹ Today › Day Stepper & collapsible instant keyword search." },
+            { t: "Edit & Soft-Delete Past Data Anytime", d: "Tap any past log to fix times, volumes, notes, or tags (locked for View-Only caregivers), synced cleanly across devices." },
+            { t: "Collapsible Sticky Daily Summary Headers", d: "Sticky day headers showing feeds (volume), nap/night sleep split, and diapers — tap to collapse or expand any day." },
+            { t: "Long-Press “Log Again” Quick Duplicate", d: "Repeat any past bottle, feed, or routine straight from History with a single hold." },
+            { t: "Full Audit Logs & Overwritten Version History", d: "Transparent trail of created, edited, and [DELETED] records with caregiver authorship plus conflict-merge version retention." }
+          ]
+        },
+        {
+          id: "migration",
+          icon: "🔄",
+          title: "Migration, Portability & Dedicated Support",
+          sub: "Import from Huckleberry, Nara Baby & other apps, lossless export & direct human support",
+          defaultOpen: false,
+          items: [
+            { t: "Import from Huckleberry, Nara Baby & All Other Baby Apps", d: "Switch without losing months of logs: visual preview, timezone confirmation, deduplication & safe batch undo." },
+            { t: "Full Lossless Export & Restore (CSV v2 & JSON)", d: "1-tap export of your baby profile and complete timeline anytime, plus automatic CSV safety backup before profile deletion." },
+            { t: "Dedicated Support (New Features, Issues & Import Help)", d: "Built-in offline Help/FAQ plus in-app Support & Feedback (and direct email support) for feature requests, bug fixes & hands-on import help." },
+            { t: "Non-Destructive Database Upgrades", d: "Explicit SQLite/Room schema migrations guarantee app updates never wipe your baby's logs." }
+          ]
+        },
+        {
+          id: "global",
+          icon: "🌍",
+          title: "Multi-Baby, Global Languages & Personalization",
+          sub: "Twins/triplets/siblings, 50 offline languages with RTL, custom mixed Imperial/Metric & adaptive themes",
+          defaultOpen: false,
+          items: [
+            { t: "Manage Multiple Babies (Twins, Triplets & Siblings)", d: "Independent profiles, growth charts, and timelines with instant switching for twins, triplets, or growing siblings." },
+            { t: "50 Offline Global Languages + Automatic RTL", d: "Instant per-device language switching across 50 languages (no restart) with full RTL mirroring for Arabic, Urdu, Persian & Hebrew." },
+            { t: "Imperial, Metric & Custom Mixed Units", d: "Choose Metric or Imperial presets OR mix freely (e.g., oz bottles + kg weight + cm length + °F temp) independently per device." },
+            { t: "Gender-Adaptive Themes + Light & Dark Modes", d: "Warm Terracotta (neutral), Boy Baby Blue & Girl Baby Pink in crisp Light and pure Dark modes, plus customizable Day/Night sleep hours." },
+            { t: "Extended-Family Roles & Cultural Nicknames", d: "Mother, Father, Grandmother, Grandfather, Aunt, Uncle, Nanny/Sitter, plus custom family nicknames (Paati, Abuela, Oma) & regional presets." }
+          ]
+        }
       ];
 
-      // Note: Care Hub has 14 cards if counting Vaccine Templates separately (58 total) — keep badge count exact!
-      const totalFeatures = ALL_FEATURES.length;
-      const gridEl = document.getElementById("dir-grid");
+      const groupsEl = document.getElementById("cat-groups");
       const countEl = document.getElementById("dir-count");
       const emptyEl = document.getElementById("dir-empty");
-      const toggleBtn = document.getElementById("dir-toggle");
       const searchInput = document.getElementById("dir-search");
-      const dirPills = document.querySelectorAll(".dir-pill");
+      const expandAllBtn = document.getElementById("dir-expand-all");
 
-      // Sync exact counts into pills & headings automatically so counts can never drift
-      const catCounts = { all: totalFeatures };
-      ALL_FEATURES.forEach((f) => { catCounts[f.cat] = (catCounts[f.cat] || 0) + 1; });
-      dirPills.forEach((p) => {
-        const c = p.getAttribute("data-dcat");
-        if (catCounts[c] != null) {
-          p.textContent = p.textContent.replace(/\(\d+\)/, `(${catCounts[c]})`);
-        }
-      });
+      const totalCount = FEATURE_CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+      let allExpanded = false;
 
-      let activeCat = "all";
-      let showAll = false;
-      const INITIAL_LIMIT = 12;
+      // Render all 8 collapsible category groups once
+      let globalRank = 0;
+      groupsEl.innerHTML = FEATURE_CATEGORIES.map((cat) => {
+        const cardsHtml = cat.items.map((item) => {
+          globalRank += 1;
+          const rankStr = String(globalRank).padStart(2, "0");
+          const searchBlob = `${cat.title} ${item.t} ${item.d}`.toLowerCase().replace(/"/g, "&quot;");
+          return `
+            <article class="dir-card" data-search="${searchBlob}">
+              <div class="dir-card-top">
+                <span class="dir-rank">#${rankStr}</span>
+              </div>
+              <h4>${item.t}</h4>
+              <p>${item.d}</p>
+            </article>
+          `;
+        }).join("");
 
-      function renderDirectory() {
-        const q = (searchInput.value || "").trim().toLowerCase();
-        const filtered = ALL_FEATURES.map((item, idx) => ({ ...item, num: idx + 1 })).filter((item) => {
-          const catOk = activeCat === "all" || item.cat === activeCat;
-          const qOk = !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q) || item.label.toLowerCase().includes(q);
-          return catOk && qOk;
-        });
-
-        const shouldCap = activeCat === "all" && !q && !showAll;
-        const visible = shouldCap ? filtered.slice(0, INITIAL_LIMIT) : filtered;
-
-        gridEl.innerHTML = visible.map((item) => `
-          <article class="dir-card">
-            <div class="dir-card-top">
-              <span class="dir-cat">${item.label}</span>
-              <span class="dir-num">#${String(item.num).padStart(2, "0")}</span>
+        return `
+          <details class="cat-group" data-cat-id="${cat.id}" ${cat.defaultOpen ? "open" : ""}>
+            <summary class="cat-summary">
+              <div class="cat-summary-left">
+                <span class="cat-icon" aria-hidden="true">${cat.icon}</span>
+                <div class="cat-title-wrap">
+                  <h3 class="cat-title">${cat.title}</h3>
+                  <p class="cat-sub">${cat.sub}</p>
+                </div>
+              </div>
+              <div class="cat-summary-right">
+                <span class="cat-badge" data-cat-badge="${cat.id}">${cat.items.length} features</span>
+                <span class="cat-chevron" aria-hidden="true">⌄</span>
+              </div>
+            </summary>
+            <div class="cat-body">
+              <div class="dir-grid">${cardsHtml}</div>
             </div>
-            <h4>${item.t}</h4>
-            <p>${item.d}</p>
-          </article>
-        `).join("");
+          </details>
+        `;
+      }).join("");
 
-        emptyEl.style.display = visible.length === 0 ? "block" : "none";
-        countEl.textContent = visible.length === filtered.length
-          ? `Showing all ${filtered.length} feature${filtered.length === 1 ? "" : "s"}`
-          : `Showing ${visible.length} of ${filtered.length} features`;
+      const groupNodes = Array.from(groupsEl.querySelectorAll(".cat-group"));
 
-        if (activeCat === "all" && !q) {
-          toggleBtn.style.display = "inline-flex";
-          toggleBtn.textContent = showAll ? "Collapse directory ⌃" : `Show all ${totalFeatures} features ⌄`;
-        } else {
-          toggleBtn.style.display = "none";
-        }
+      function updateExpandBtnLabel() {
+        const visibleGroups = groupNodes.filter((g) => !g.classList.contains("hidden"));
+        const openCount = visibleGroups.filter((g) => g.open).length;
+        allExpanded = visibleGroups.length > 0 && openCount === visibleGroups.length;
+        expandAllBtn.textContent = allExpanded ? "Collapse all ⌃" : `Expand all ${visibleGroups.length} categories ⌄`;
       }
 
-      dirPills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-          activeCat = pill.getAttribute("data-dcat");
-          dirPills.forEach((p) => p.classList.toggle("active", p === pill));
-          renderDirectory();
+      function applySearch() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        let matchedTotal = 0;
+        let visibleGroups = 0;
+
+        groupNodes.forEach((group, idx) => {
+          const cards = Array.from(group.querySelectorAll(".dir-card"));
+          const badge = group.querySelector("[data-cat-badge]");
+          let matchedInCat = 0;
+
+          cards.forEach((card) => {
+            const ok = !q || card.getAttribute("data-search").includes(q);
+            card.classList.toggle("hidden", !ok);
+            if (ok) matchedInCat += 1;
+          });
+
+          if (matchedInCat === 0) {
+            group.classList.add("hidden");
+          } else {
+            group.classList.remove("hidden");
+            visibleGroups += 1;
+            matchedTotal += matchedInCat;
+            badge.textContent = q
+              ? `${matchedInCat} of ${cards.length}`
+              : `${cards.length} features`;
+            if (q) group.open = true;
+            else group.open = allExpanded || FEATURE_CATEGORIES[idx].defaultOpen;
+          }
         });
+
+        emptyEl.style.display = matchedTotal === 0 ? "block" : "none";
+        countEl.textContent = q
+          ? `Found ${matchedTotal} matching feature${matchedTotal === 1 ? "" : "s"} across ${visibleGroups} categor${visibleGroups === 1 ? "y" : "ies"}`
+          : `${totalCount} features across ${FEATURE_CATEGORIES.length} categories — tap any category to expand`;
+        updateExpandBtnLabel();
+      }
+
+      expandAllBtn.addEventListener("click", () => {
+        const targetOpen = !allExpanded;
+        groupNodes.forEach((g) => {
+          if (!g.classList.contains("hidden")) g.open = targetOpen;
+        });
+        updateExpandBtnLabel();
       });
 
-      searchInput.addEventListener("input", renderDirectory);
-      toggleBtn.addEventListener("click", () => {
-        showAll = !showAll;
-        renderDirectory();
-      });
-
-      renderDirectory();
+      groupNodes.forEach((g) => g.addEventListener("toggle", updateExpandBtnLabel));
+      searchInput.addEventListener("input", applySearch);
+      updateExpandBtnLabel();
     })();
   </script>
 </body>

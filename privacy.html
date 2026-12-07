@@ -31,7 +31,7 @@
   <ul>
     <li><strong>On your phone:</strong> the full record you log (feeds, sleep, diapers, growth, health, milestones, and other trackers in the app) in the app's local database.</li>
     <li><strong>In your own Google Drive:</strong> the same record in a visible family folder (<code>KuttyBaby/kuttybaby-family.json</code>) in the primary parent's Drive, so invited caregivers' phones can sync from it. The file is shared only with the Google accounts the primary parent invites, and counts against the primary parent's Drive quota.</li>
-    <li><strong>Private Check-In (for any parent or caregiver):</strong> stored in a separate private local database on your phone. It is never written to the shared family file and never included in family sharing, exports, or handover. If you optionally enable <em>Encrypted Drive Sync</em>, it is encrypted on your device with AES-256-GCM using your personal secret passphrase before saving to a separate, unshared file (<code>KuttyBaby/kuttybaby-private-vault.enc</code>) inside your own Google Drive, unreadable in Drive and invisible to other family members.</li>
+    <li><strong>Private Check-In (for any parent or caregiver):</strong> stored in a separate private local database on your phone. It is never written to the shared family file and never included in family sharing, exports, or handover. If you optionally enable <em>Encrypted Drive Sync</em>, it is automatically encrypted on your device with AES-256-GCM using your signed-in Google account before saving to a separate, unshared file (<code>KuttyBaby/kuttybaby-private-vault.enc</code>) inside your own Google Drive — unreadable in Drive and invisible to other family members.</li>
   </ul>
 
   <h2>What the developer receives</h2>
